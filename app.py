@@ -2,6 +2,8 @@ from flask import Flask, jsonify, request
 from flask_cors import CORS
 import sqlite3
 from datetime import datetime
+import os
+DATABASE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "greencloud.db")
 # Initialize Flask application
 app = Flask(__name__)
 
@@ -12,7 +14,7 @@ CORS(app)
 # GreenCloud Database Setup
 
 def init_db():
-    conn = sqlite3.connect("greencloud.db")
+    conn = sqlite3.connect(DATABASE_PATH)
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -38,7 +40,7 @@ init_db()
 # Save Resource History
 def save_resource_history(cpu, memory, storage, energy, carbon):
 
-    conn = sqlite3.connect("greencloud.db")
+    conn = sqlite3.connect(DATABASE_PATH)
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -205,7 +207,7 @@ def optimize():
 @app.route('/api/history', methods=['GET'])
 def get_history():
 
-    conn = sqlite3.connect("greencloud.db")
+    conn = sqlite3.connect(DATABASE_PATH)
     conn.row_factory = sqlite3.Row
 
     cursor = conn.cursor()
