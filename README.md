@@ -1,5 +1,6 @@
 # 🌱 GreenCloud
 ### AI-Powered Sustainable Cloud Resource Optimization Platform
+![GreenCloud Dashboard](screenshots/dashboard.png)
 
 GreenCloud is a sustainable cloud resource monitoring and optimization platform designed to analyze resource utilization, identify inefficient resource usage, and provide optimization recommendations while estimating energy consumption and carbon emissions.
 
