@@ -28,6 +28,7 @@ def init_db():
 
     conn.commit()
     conn.close()
+    init_db()
     # Save Resource History
 
 def save_resource_history(cpu, memory, storage, energy, carbon):
