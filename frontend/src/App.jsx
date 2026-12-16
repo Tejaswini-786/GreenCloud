@@ -116,7 +116,7 @@ function App() {
   const [previousMetrics, setPreviousMetrics] = React.useState(null);
 
   React.useEffect(() => {
-    fetch("http://127.0.0.1:5000/api/optimize?cpu=20&memory=25&storage=90")
+  fetch(`${import.meta.env.VITE_API_URL}/api/optimize?cpu=20&memory=25&storage=90`)
       .then((response) => response.json())
       .then((data) => {
         setRecommendations(data.recommendations || []);
@@ -129,7 +129,7 @@ function App() {
   // Live Resource Monitoring
   React.useEffect(() => {
     const fetchLiveMetrics = () => {
-      fetch("http://127.0.0.1:5000/api/live-monitor")
+      fetch(`${import.meta.env.VITE_API_URL}/api/live-monitor`)
         .then((response) => response.json())
         .then((data) => setLiveMetrics(data))
         .catch((error) => console.error("Live Monitoring Error:", error));
@@ -143,7 +143,7 @@ function App() {
   }, []);
 
   React.useEffect(() => {
-    fetch("http://127.0.0.1:5000/api/environment?cpu=20&memory=25&storage=90")
+    fetch(`${import.meta.env.VITE_API_URL}/api/environment?cpu=20&memory=25&storage=90`)
       .then((response) => response.json())
       .then((data) => {
         setEnvironment(
@@ -157,7 +157,7 @@ function App() {
   }, []);
 
   React.useEffect(() => {
-    fetch("http://127.0.0.1:5000/api/history")
+    fetch(`${import.meta.env.VITE_API_URL}/api/history`)
       .then((response) => response.json())
       .then((data) => {
         setHistory(data.history || []);
@@ -219,10 +219,10 @@ function App() {
     const query = `?cpu=${inputs.cpu}&memory=${inputs.memory}&storage=${inputs.storage}`;
 
     Promise.all([
-      fetch(`http://127.0.0.1:5000/api/optimize${query}&save_history=true`).then((res) =>
+      fetch(`${import.meta.env.VITE_API_URL}/api/optimize${query}&save_history=true`).then((res) =>
         res.json()
       ),
-      fetch(`http://127.0.0.1:5000/api/environment${query}`).then((res) => res.json()),
+fetch(`${import.meta.env.VITE_API_URL}/api/environment${query}`).then((res) => res.json()),
     ])
       .then(([optimizationData, environmentData]) => {
         setRecommendations(optimizationData.recommendations || []);
@@ -230,7 +230,7 @@ function App() {
         setPreviousMetrics(metrics);
         setMetrics(optimizationData.input_metrics);
         setEnvironment(environmentData.environmental_impact);
-        fetch("http://127.0.0.1:5000/api/history")
+        fetch(`${import.meta.env.VITE_API_URL}/api/history`)
           .then((res) => res.json())
           .then((data) => setHistory(data.history || []));
       })
