@@ -9,9 +9,10 @@ app = Flask(__name__)
 CORS(app)
 # GreenCloud Database Setup
 
+# GreenCloud Database Setup
+
 def init_db():
     conn = sqlite3.connect("greencloud.db")
-
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -28,9 +29,13 @@ def init_db():
 
     conn.commit()
     conn.close()
-    init_db()
-    # Save Resource History
 
+
+# Initialize database when app starts
+init_db()
+
+
+# Save Resource History
 def save_resource_history(cpu, memory, storage, energy, carbon):
 
     conn = sqlite3.connect("greencloud.db")
